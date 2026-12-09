@@ -1,4 +1,6 @@
-FROM oven/bun AS base
+FROM oven/bun:1.3.14 AS bun
+FROM node:24-bookworm AS base
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 
 # Install build dependencies for native modules
